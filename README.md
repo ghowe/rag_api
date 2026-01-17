@@ -1,4 +1,4 @@
-﻿# ID-based RAG FastAPI
+# ID-based RAG FastAPI
 
 ## Overview
 This project integrates Langchain with FastAPI in an Asynchronous, Scalable manner, providing a framework for document indexing and retrieval, using PostgreSQL/pgvector.
@@ -13,6 +13,25 @@ The API will evolve over time to employ different querying/re-ranking methods, e
 - **Document Management**: Methods for adding, retrieving, and deleting documents.
 - **Vector Store**: Utilizes Langchain's vector store for efficient document retrieval.
 - **Asynchronous Support**: Offers async operations for enhanced performance.
+- **Soccer Tryout Management**: Manage tryout pods, weekly coach assignments, assessments, and rankings.
+
+## Soccer Tryout API
+
+Use the tryout endpoints to coordinate a 4-week player evaluation cycle:
+
+1. Create a tryout: `POST /tryouts`
+2. Add teams, players, coaches, and criteria:
+   - `POST /tryouts/{tryout_id}/teams`
+   - `POST /tryouts/{tryout_id}/players`
+   - `POST /tryouts/{tryout_id}/coaches`
+   - `POST /tryouts/{tryout_id}/criteria`
+3. Create weekly pods and assign players/coaches:
+   - `POST /tryouts/{tryout_id}/pods`
+   - `PUT /tryouts/{tryout_id}/pods/{pod_id}/assignment`
+4. Submit coach assessments for each week:
+   - `POST /tryouts/{tryout_id}/assessments`
+5. Stack rank and group players by results:
+   - `GET /tryouts/{tryout_id}/rankings?group_size=2`
 
 ## Setup
 
